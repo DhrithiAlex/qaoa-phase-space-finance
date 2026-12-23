@@ -29,7 +29,7 @@ In our financial setting:
 QAOA returns a binary string encoding the optimal partition.
 """
 
-import networkx as nx
+from __future__ import annotations
 
 
 # ─────────────────────────────────────────────────────────────────────────
@@ -73,6 +73,7 @@ def build_silver_futures_graph() -> nx.Graph:
     G : nx.Graph
         Weighted undirected graph with node metadata.
     """
+    import networkx as nx
     G = nx.Graph()
 
     for node_id, attrs in VENUES.items():
