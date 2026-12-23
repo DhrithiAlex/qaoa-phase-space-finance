@@ -1,0 +1,4 @@
+# Weighted Max-Cut with Pauli noise
+C(z)=Σwᵢⱼ(1−zᵢzⱼ)/2. The one-layer cost unitary uses H_C=−C (constant phase omitted). Density simulation interleaves local channels ρ→(1−p)ρ+(p/3)(XρX+YρY+ZρZ). For scales 1,2,3 the quadratic zero-noise intercept is 3E₁−3E₂+E₃. This is an observable estimator, not a physical state or guaranteed improvement. The lab restricts p≤0.3 so 3p≤1.
+
+Tests check Hermiticity, trace, positivity and a known polynomial intercept. The graph and weights are hypothetical and Max-Cut is not a route optimization objective; no investment or execution-performance claim. Wigner illustrations in the historical project are not a physical mapping to the modeled qubits. QAOA: [Farhi et al.](https://arxiv.org/abs/1411.4028); ZNE: [Temme, Bravyi and Gambetta, PRL 119, 180509 (2017)](https://doi.org/10.1103/PhysRevLett.119.180509).

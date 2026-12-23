@@ -1,57 +1,24 @@
-# Phase-Space Noise Calibration for QAOA in Financial Optimization
+# Phase-space illustrations and noisy QAOA Max-Cut
 
-![](wigner_analysis.png)
-<p align="center">
-  <a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-3.9%2B-blue?logo=python&logoColor=white" alt="Python"></a>
-  <a href="https://pennylane.ai/"><img src="https://img.shields.io/badge/PennyLane-Quantum-blueviolet" alt="PennyLane"></a>
-  <a href="https://github.com/DhrithiAlex/qaoa-phase-space-finance/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MIT-lightgrey" alt="MIT License"></a>
-  <img src="https://img.shields.io/badge/QAOA-p%3D1-green" alt="QAOA">
-  <img src="https://img.shields.io/badge/ZNE-Mitigation-orange" alt="Zero Noise Extrapolation">
-  <img src="https://img.shields.io/badge/Domain-Finance%20%7C%20Quantum-yellow" alt="Finance + Quantum">
-</p>
+![Numerical result from the default laboratory configuration](assets/cover.png)
 
-> Bridging continuous-variable quantum optics and near-term quantum algorithms for robust financial portfolio routing optimization.
+## Interactive numerical laboratory
 
-**Inspired by** *Balanced Homodyne Detection without Coherent State Local Oscillator* — Master's Thesis, Dhrithi Maria, Universität Paderborn (2026).
+**Noisy weighted Max-Cut laboratory** — a local computational application with parameter controls, calculated metrics, numerical plots and JSON export. Results are derived from the documented model and are not experimental observations.
 
----
+~~~bash
+python -m pip install numpy
+python lab.py
+~~~
 
-## ✨ Overview
+Open http://127.0.0.1:8000. Run the independent reference tests with `python -m unittest discover -s tests -p test_lab.py -v`. Read [the derivation, benchmarks and model limitations](docs/MATHEMATICS.md). The server binds to loopback only.
 
-This project demonstrates how insights from quantum optics (law-of-total-variance in homodyne detection) can be applied to mitigate noise in **QAOA** circuits for a real-world financial optimization problem: optimal execution routing across global silver futures venues.
+## Original project and validation record
 
-The core claim: **the mathematical structure of LO noise in balanced homodyne detection is isomorphic to gate decoherence noise in QAOA**, and the same calibration protocol (measuring and subtracting the noise contribution) can recover the true quantum signal in both settings.
+A six-node **synthetic weighted graph** inspired by financial routing terminology. Its weights are illustrative, not verified market data. Partitioning this graph is not a validated execution or investment strategy. The objective is weighted Max-Cut, C=Σ w(1−ZiZj)/2, and the minimized energy is −C. The phase circuit uses the nonconstant Hamiltonian +Σw ZiZj/2. All costs and sampled cuts follow the same convention.
 
-The application domain is **silver futures execution routing**: a Max-Cut problem over a 6-node graph of global trading venues, where QAOA determines the optimal partition of exchanges to minimize execution slippage, latency cost, and liquidity risk.
+The p=1 simulator computes exact NumPy density matrices with stipulated local stochastic Pauli depolarization after each drive or cost gate (probability p of X/Y/Z error, each p/3). A three-point quadratic extrapolation in the stipulated error-rate scale is evaluated separately from raw noisy readout. Its extrapolated objective may not be a physical expectation; finite sample outcomes are generated from the raw state, not the extrapolation. Optimizer success flags and exhaustive optimum are reported. No advantage, hardware performance, or investment return is claimed.
 
-**Key Innovation**: Wigner-function-based noise profiling → informed **Zero-Noise Extrapolation (ZNE)** for recovering clean energy landscapes on noisy quantum hardware.
+The separate Wigner illustration uses Gaussian displacement smoothing, not amplitude loss or a calibrated model of qubit depolarization. Coherent and squeezed Gaussian Wigner functions can both be nonnegative; Wigner negativity is not equivalent to nonclassicality or any field-mean condition. Peak-height change is reported separately from negativity. The scale choices are independently stipulated, not inferred from Wigner peak loss. Earlier outputs and claims of isomorphism, real-world routing, or quantitative Wigner-based calibration are superseded.
 
----
-
-## 🎯 Features
-
-- Realistic 6-node Max-Cut graph for silver futures venues (CME, LME, COMEX, etc.)
-- Full QAOA pipeline (ideal, noisy, ZNE-mitigated)
-- Wigner function noise calibration
-- Energy landscape visualization + optimization
-- Publication-ready figures
-- Reproducible results with detailed benchmarks
-
----
-
-## 🚀 Quick Start
-
-```bash
-# Clone the repo
-git clone https://github.com/DhrithiAlex/qaoa-phase-space-finance.git
-cd qaoa-phase-space-finance
-
-# Create virtual environment
-python -m venv venv
-source venv/bin/activate    # On Windows: venv\Scripts\activate
-
-# Install dependencies
-pip install -r requirements.txt
-
-# Run the full simulation
-python simulation.py
+Install `python -m pip install -r requirements.txt`; run `python simulation.py` and `python -m unittest discover -s tests -v`. The updated run writes results_verified.json. No PennyLane dependency is required for this exact small-system core; the optional graph helper requires networkx.

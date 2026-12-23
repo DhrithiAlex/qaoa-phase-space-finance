@@ -1,0 +1,57 @@
+{
+  "seed": 42,
+  "pauli_error_probability": 0.025,
+  "scales": [
+    1,
+    2,
+    3
+  ],
+  "exact_max_cut": 15.399999999999999,
+  "results": {
+    "ideal": {
+      "parameters": [
+        0.2939929388989965,
+        2.78361105535204
+      ],
+      "objective": -12.268481489763197,
+      "optimizer_success": true,
+      "ideal_cost_at_parameters": -12.268481489763197,
+      "raw_cost_at_parameters": -12.268481489763197,
+      "best_sampled_cut": 15.399999999999999,
+      "optimal_cut_probability": 0.18505357119627672,
+      "shots": 4096
+    },
+    "noisy": {
+      "parameters": [
+        0.2939823156285703,
+        4.350030498261148
+      ],
+      "objective": -11.529101235969794,
+      "optimizer_success": true,
+      "ideal_cost_at_parameters": -12.267913878855452,
+      "raw_cost_at_parameters": -11.529101235969794,
+      "best_sampled_cut": 15.399999999999999,
+      "optimal_cut_probability": 0.13192492299731165,
+      "shots": 4096
+    },
+    "zne": {
+      "parameters": [
+        0.2940403214002535,
+        2.7828760016028657
+      ],
+      "objective": -12.241223992325526,
+      "optimizer_success": true,
+      "ideal_cost_at_parameters": -12.268464616142747,
+      "raw_cost_at_parameters": -11.52880737853823,
+      "best_sampled_cut": 15.399999999999999,
+      "optimal_cut_probability": 0.13160849382690767,
+      "shots": 4096
+    }
+  },
+  "independent_wigner_diagnostic": {
+    "ideal_negativity": 0.0,
+    "noisy_negativity": 0.0,
+    "peak_loss_fraction": 0.26049609091778203,
+    "smoothing_std": 0.25
+  }
+}
