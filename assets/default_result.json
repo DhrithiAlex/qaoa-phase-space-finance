@@ -1,0 +1,54 @@
+{
+  "inputs": {
+    "gamma": 0.35,
+    "beta": 0.4,
+    "noise": 0.025
+  },
+  "metrics": {
+    "Exact maximum cut": 15.399999999999999,
+    "Ideal expectation": 4.994081841749869,
+    "Noisy expectation": 6.066829088895212,
+    "Extrapolated expectation": 5.055850412472008,
+    "Absolute extrapolation error": 0.061768570722138705
+  },
+  "plot": {
+    "xlabel": "Noise scale",
+    "ylabel": "Expected cut weight",
+    "series": [
+      {
+        "name": "Ideal reference",
+        "x": [
+          0.0,
+          3.0
+        ],
+        "y": [
+          4.994081841749869,
+          4.994081841749869
+        ]
+      },
+      {
+        "name": "Raw moments",
+        "x": [
+          1.0,
+          2.0,
+          3.0
+        ],
+        "y": [
+          6.066829088895212,
+          6.874780921804716,
+          7.479705911200521
+        ]
+      },
+      {
+        "name": "Extrapolated",
+        "x": [
+          0.0
+        ],
+        "y": [
+          5.055850412472008
+        ]
+      }
+    ]
+  },
+  "note": "Synthetic weighted graph, not financial market data or order-routing advice. ZNE estimate may lie outside physical range; it does not reconstruct a state."
+}
